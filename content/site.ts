@@ -15,27 +15,27 @@ export const site = {
 
   url: "https://ghassanayoub.com",
   name: "Ghassan Ayoub",
-  description: "Projects and notes by Ghassan Ayoub.",
+  description: "Computer engineering student building web and blockchain projects.",
 
-  intro: "Placeholder: one honest sentence about what you make and why.",
-  now: "Placeholder: the thing you are working on this month",
+  intro: "I build web and blockchain projects, usually things I wished existed.",
+  now: "Building doochy.net, a market analysis workspace",
 
   bio: [
-    "Placeholder: who you are, in two or three sentences. What you do, where you are and what you care about.",
-    "Placeholder: how you got here, and what kind of work or conversation you are open to.",
+    "I study computer engineering at Fenerbahçe University, and I've been into computers for as long as I can remember.",
+    "These days I focus on web development and blockchain, and I'm always open to collaborating."
   ],
 
-  /**
-   * Contact links, shown in the footer and on the About page. Only what you list
-   * here is published. Examples:
-   *   { label: "GitHub", href: "https://github.com/your-handle" },
-   *   { label: "Email", href: "mailto:you@example.com" },
-   */
-  links: [] as Link[],
+  links: [
+    { label: "GitHub", href: "https://github.com/ghassanyr" },
+    { label: "Email", href: "mailto:ghassan.ayoub@yandex.com" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/ghassan-ayoub-77474831a" }
+  ] as Link[],
 
   timeline: [
-    { year: "2026", title: "Placeholder: what you do now", detail: "One line on the role, team or focus." },
-    { year: "2024", title: "Placeholder: an earlier chapter", detail: "One line on what you learned or shipped." },
-    { year: "2022", title: "Placeholder: where it started", detail: "One line on the first thing that mattered." },
+    { year: "2026", title: "Doochy", detail: "Started as a personal trading project, now a market analysis workspace at doochy.net" },
+    { year: "2026", title: "IEEE Webmaster & IT Lead", detail: "Leading the web and IT team at the university's IEEE student branch" },
+    { year: "2025", title: "First production app", detail: "Built the digital tax platform for Red & Black Finance UK, redblackfinance.com" },
+    { year: "2025", title: "Joined IEEE", detail: "Began computer engineering at Fenerbahçe University and joined its IEEE branch" },
+    { year: "2023", title: "Where it started", detail: "Began exploring web3 & blockchain technologies" },
   ] as TimelineEntry[],
 };
