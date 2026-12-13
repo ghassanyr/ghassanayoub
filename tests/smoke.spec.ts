@@ -1,0 +1,99 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/** Collects console and page errors, including hydration mismatches. */
+function watchErrors(page: Page) {
+  const errors: string[] = [];
+  page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
+  page.on("pageerror", (error) => errors.push(error.message));
+  return errors;
+}
+
+test("pages, feed and sitemap respond; unknown paths 404", async ({ request }) => {
+  for (const path of ["/", "/projects", "/about", "/feed.xml", "/sitemap.xml", "/robots.txt", "/opengraph-image"]) {
+    expect((await request.get(path)).status(), path).toBe(200);
+  }
+  expect((await request.get("/projects/nope")).status()).toBe(404);
+});
+
+test("the highlight follows the mouse and fades when it leaves", async ({ page }) => {
+  await page.goto("/");
+  const mark = page.locator("main .glide-mark").first();
+  const card = page.locator("main a[href^='/projects/']").nth(1);
+
+  await card.hover();
+  await expect(mark).toHaveAttribute("data-on", "");
+  await expect.poll(async () => (await mark.boundingBox())?.x).toBeCloseTo((await card.boundingBox())!.x, 0);
+
+  await page.mouse.move(0, 0);
+  await expect(mark).not.toHaveAttribute("data-on", "");
+});
+
+test("keyboard focus moves the highlight", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: /All projects/ }).focus();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("main .glide-mark").first()).toHaveAttribute("data-on", "");
+});
+
+test("a card opens its case study with a view transition and no errors", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.addInitScript(() => {
+    const original = document.startViewTransition?.bind(document);
+    const counter = window as unknown as { transitions: number };
+    counter.transitions = 0;
+    if (original) {
+      document.startViewTransition = (...args: Parameters<typeof original>) => {
+        counter.transitions++;
+        return original(...args);
+      };
+    }
+  });
+  await page.goto("/");
+  const card = page.locator("main a[href^='/projects/']").nth(1);
+  const href = (await card.getAttribute("href"))!;
+  const title = await card.getByRole("heading").innerText();
+  await card.click();
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+  await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { transitions: number }).transitions)).toBeGreaterThan(0);
+  expect(errors).toEqual([]);
+});
+
+test("status filters narrow the list", async ({ page }) => {
+  await page.goto("/projects");
+  const cards = page.locator("main a[href^='/projects/']");
+  const total = await cards.count();
+  const building = page.getByRole("button", { name: /building/ });
+  const expected = Number((await building.innerText()).match(/\d+/)![0]);
+  await building.click();
+  await expect(cards).toHaveCount(expected);
+  await page.getByRole("button", { name: /^all/ }).click();
+  await expect(cards).toHaveCount(total);
+});
+
+test("the theme choice survives a reload", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  await page.getByRole("button", { name: /theme/ }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(errors).toEqual([]);
+});
+
+test("reduced motion holds everything still", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  expect(await page.locator("h1").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+  expect(await page.locator(".glide-mark").first().evaluate((el) => getComputedStyle(el).transitionDuration)).toBe("0s");
+});
+
+test("nothing scrolls sideways on a small phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const path of ["/", "/projects", "/about"]) {
+    await page.goto(path);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, path).toBeLessThanOrEqual(0);
+  }
+});

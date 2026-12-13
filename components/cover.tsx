@@ -1,0 +1,190 @@
+/**
+ * Line-art covers drawn from a project's slug: the same slug always gives the
+ * same drawing, so every project looks finished without any artwork.
+ */
+
+const WIDTH = 480;
+const HEIGHT = 300;
+
+function seeded(text: string) {
+  let state = 2166136261;
+  for (const char of text) state = Math.imul(state ^ char.charCodeAt(0), 16777619);
+  const next = () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  return { seed: state >>> 0, between: (min: number, max: number) => min + next() * (max - min) };
+}
+
+type Random = ReturnType<typeof seeded>;
+
+const n = (value: number) => Number(value.toFixed(1));
+
+/** Ridge lines, like a survey or a signal stacked over time. */
+function ridges(random: Random) {
+  const peak = random.between(150, 330);
+  const accent = Math.floor(random.between(4, 9));
+  return Array.from({ length: 13 }, (_, row) => {
+    const base = 62 + row * 16;
+    const phase = random.between(0, 6.3);
+    const points = Array.from({ length: 61 }, (_, i) => {
+      const x = i * 8;
+      const bell = Math.exp(-(((x - peak) / 78) ** 2));
+      const y = base - bell * (26 + 22 * Math.sin(i * 0.55 + phase)) - Math.sin(i * 0.3 + phase) * 2.5;
+      return `${x},${n(y)}`;
+    });
+    return (
+      <polyline
+        key={row}
+        points={points.join(" ")}
+        className={row === accent ? "stroke-accent" : "stroke-current"}
+        strokeWidth={row === accent ? 1.75 : 1}
+        opacity={row === accent ? 1 : 0.35}
+      />
+    );
+  });
+}
+
+/** Orbits around an off-centre core. */
+function orbits(random: Random) {
+  const cx = random.between(190, 300);
+  const cy = random.between(130, 170);
+  const tilt = random.between(-28, 28);
+  const accent = Math.floor(random.between(2, 5));
+  return (
+    <g transform={`rotate(${n(tilt)} ${n(cx)} ${n(cy)})`}>
+      {Array.from({ length: 7 }, (_, ring) => {
+        const rx = 34 + ring * 34;
+        const ry = rx * 0.52;
+        const angle = random.between(0, Math.PI * 2);
+        return (
+          <g key={ring}>
+            <ellipse
+              cx={n(cx)}
+              cy={n(cy)}
+              rx={n(rx)}
+              ry={n(ry)}
+              className={ring === accent ? "stroke-accent" : "stroke-current"}
+              strokeDasharray={ring % 3 === 1 ? "2 6" : undefined}
+              strokeWidth={ring === accent ? 1.5 : 1}
+              opacity={ring === accent ? 0.95 : 0.34}
+            />
+            <circle
+              cx={n(cx + rx * Math.cos(angle))}
+              cy={n(cy + ry * Math.sin(angle))}
+              r={ring === accent ? 5 : 2.5}
+              className={ring === accent ? "fill-accent" : "fill-current"}
+              opacity={ring === accent ? 1 : 0.55}
+              stroke="none"
+            />
+          </g>
+        );
+      })}
+      <circle cx={n(cx)} cy={n(cy)} r="9" className="stroke-current" opacity="0.6" />
+    </g>
+  );
+}
+
+/** A dot field with one routed path through it, like a trace on a board. */
+function traces(random: Random) {
+  const step = 30;
+  let x = 2;
+  let y = Math.round(random.between(3, 7));
+  const path = [`M${x * step} ${y * step}`];
+  const nodes: [number, number][] = [[x, y]];
+  while (x < 14) {
+    x = Math.min(14, x + Math.round(random.between(1, 3)));
+    path.push(`H${x * step}`);
+    const nextY = Math.round(random.between(2, 8));
+    if (x < 14 && nextY !== y) {
+      y = nextY;
+      path.push(`V${y * step}`);
+    }
+    nodes.push([x, y]);
+  }
+  return (
+    <g>
+      {Array.from({ length: 11 * 17 }, (_, i) => (
+        <circle
+          key={i}
+          cx={(i % 17) * step}
+          cy={Math.floor(i / 17) * step}
+          r="1.2"
+          className="fill-current"
+          stroke="none"
+          opacity="0.3"
+        />
+      ))}
+      <path d={path.join(" ")} className="stroke-accent" strokeWidth="1.75" strokeLinejoin="round" />
+      {nodes.map(([nx, ny], i) => (
+        <circle key={i} cx={nx * step} cy={ny * step} r="4.5" className="fill-surface stroke-accent" strokeWidth="1.5" />
+      ))}
+    </g>
+  );
+}
+
+/** Isometric blocks of varying height, one of them lit. */
+function blocks(random: Random) {
+  const w = 34;
+  const h = 19;
+  const cells: { gx: number; gy: number }[] = [];
+  for (let gx = 0; gx < 4; gx++) for (let gy = 0; gy < 4; gy++) cells.push({ gx, gy });
+  const lit = Math.floor(random.between(4, 12));
+  return cells
+    .sort((a, b) => a.gx + a.gy - (b.gx + b.gy))
+    .map(({ gx, gy }, i) => {
+      const height = random.between(8, 40);
+      const x = 240 + (gx - gy) * w;
+      const y = 113 + (gx + gy) * h - height;
+      const tone = i === lit ? "stroke-accent" : "stroke-current";
+      return (
+        <g key={i} className={tone} strokeOpacity={i === lit ? 1 : 0.42} strokeLinejoin="round">
+          <path className="fill-surface" d={`M${x} ${n(y - h)}L${x + w} ${n(y)}L${x} ${n(y + h)}L${x - w} ${n(y)}Z`} />
+          <path
+            className="fill-surface"
+            d={`M${x - w} ${n(y)}L${x} ${n(y + h)}L${x + w} ${n(y)}V${n(y + height)}L${x} ${n(y + h + height)}L${x - w} ${n(y + height)}Z`}
+          />
+          <path d={`M${x} ${n(y + h)}V${n(y + h + height)}`} />
+        </g>
+      );
+    });
+}
+
+const motifs = [ridges, orbits, traces, blocks];
+
+export function Cover({
+  slug,
+  image,
+  motif,
+  className = "",
+}: {
+  slug: string;
+  image?: string;
+  /** Forces a drawing style; by default the slug picks one. */
+  motif?: number;
+  className?: string;
+}) {
+  const random = seeded(slug);
+  const draw = motifs[(motif ?? random.seed) % motifs.length];
+
+  return (
+    <div className={`relative overflow-hidden rounded-[10px] border border-line bg-surface text-muted ${className}`}>
+      {image ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={image} alt="" className="absolute inset-0 size-full object-cover" />
+      ) : (
+        <svg
+          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+          aria-hidden="true"
+          className="absolute inset-0 size-full transition-transform duration-700 ease-bench group-hover:scale-[1.035]"
+        >
+          {draw(random)}
+        </svg>
+      )}
+    </div>
+  );
+}
