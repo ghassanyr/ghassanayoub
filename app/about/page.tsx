@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Glide } from "@/components/glide";
+import { LinkedText } from "@/components/linked-text";
 import { Page } from "@/components/page";
 import { site } from "@/content/site";
 
@@ -33,7 +34,9 @@ export default function About() {
                 </span>
                 <div className="py-4 pr-3 pl-2">
                   <h3 className="font-medium">{entry.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{entry.detail}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">
+                    <LinkedText>{entry.detail}</LinkedText>
+                  </p>
                 </div>
               </li>
             ))}

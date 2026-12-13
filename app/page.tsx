@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Glide } from "@/components/glide";
+import { LinkedText } from "@/components/linked-text";
 import { Page } from "@/components/page";
 import { ProjectCard, type CardShape } from "@/components/project-card";
 import { site } from "@/content/site";
@@ -61,7 +62,7 @@ export default async function Home() {
           <span className="pulse mt-[0.4rem] size-1.5 shrink-0 rounded-full bg-(--live)" />
           <span>
             <span className="label mr-2">now</span>
-            {site.now}
+            <LinkedText>{site.now}</LinkedText>
           </span>
         </p>
       </section>
