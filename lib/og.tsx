@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
+import { mark } from "@/lib/mark";
 
 export const size = { width: 1200, height: 630 };
 
@@ -22,7 +23,10 @@ export function ogImage(title: string, subtitle: string) {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 28, color: "#a5a39c" }}>
-          <div style={{ width: 22, height: 22, background: "#9d8fff" }} />
+          <svg width="36" height="30" viewBox={mark.tightViewBox}>
+            <path d={mark.g} fill="none" stroke="#eeede8" strokeWidth={mark.stroke} />
+            <rect {...mark.underscore} fill="#9d8fff" />
+          </svg>
           {new URL(site.url).host}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>

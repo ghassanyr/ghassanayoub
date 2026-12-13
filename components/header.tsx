@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
 import { Glide } from "./glide";
+import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 
 const nav = [
@@ -20,11 +21,8 @@ export function Header() {
       style={{ viewTransitionName: "site-header" }}
     >
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-5 sm:px-8">
-        <Link href="/" className="group flex min-w-0 items-center gap-2.5 text-sm font-medium">
-          <span
-            aria-hidden="true"
-            className="size-2.5 shrink-0 rounded-[2px] bg-accent transition-transform duration-500 ease-bench group-hover:rotate-90"
-          />
+        <Link href="/" className="flex min-w-0 items-center gap-2.5 text-sm font-medium">
+          <Logo className="h-3 w-auto shrink-0" />
           <span className="truncate">{site.name}</span>
         </Link>
 
