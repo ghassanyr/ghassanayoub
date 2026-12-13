@@ -33,7 +33,7 @@ export const site = {
 
   timeline: [
     { year: "2026", title: "Doochy", detail: "Started as a personal trading project, now a market analysis workspace at doochy.net" },
-    { year: "2026", title: "IEEE Webmaster & IT Lead", detail: "Leading the web and IT team at the university's IEEE student branch" },
+    { year: "2026", title: "IEEE Webmaster & IT Lead", detail: "Leading the web and IT team at the university's IEEE student branch; built ieeefbu.com along with team members" },
     { year: "2025", title: "First production app", detail: "Built the digital tax platform for Red & Black Finance UK, redblackfinance.com" },
     { year: "2025", title: "Joined IEEE", detail: "Began computer engineering at Fenerbahçe University and joined its IEEE branch" },
     { year: "2023", title: "Where it started", detail: "Began exploring web3 & blockchain technologies" },

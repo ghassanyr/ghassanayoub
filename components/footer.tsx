@@ -7,7 +7,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-5xl flex-col gap-8 px-5 py-12 sm:px-8">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <p className="text-2xl font-semibold tracking-[-0.025em]">Say hello.</p>
+            <p className="text-2xl font-semibold tracking-[-0.025em]">Ghassan Ayoub</p>
             <p className="mt-1 text-sm text-muted">
               {site.links.length > 0
                 ? "Questions, ideas or a project you want to talk about."
@@ -33,7 +33,7 @@ export function Footer() {
           <span>
             © {new Date().getFullYear()} {site.name}
           </span>
-          {site.draft && <span>draft · placeholder content</span>}
+          {/* {site.draft && <span>draft · placeholder content</span>} */}
         </div>
       </div>
     </footer>

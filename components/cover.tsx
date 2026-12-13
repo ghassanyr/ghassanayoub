@@ -211,7 +211,58 @@ function tradePlan() {
   );
 }
 
+/**
+ * Last year's form matched to this year's: the same questions in a new order,
+ * one match picked out, and one question that is new. Drawn by hand for a
+ * questionnaire project, so it is picked by name like the trade plan.
+ */
+function carriedForward() {
+  const row = (index: number) => 85 + index * 26;
+  // Answer bar lengths, then the row each of last year's questions moved to.
+  const lastYear = [52, 34, 68, 44, 28];
+  const movedTo = [0, 2, 3, 1, 4];
+  const matched = 2;
+  const thisYear = movedTo.reduce<number[]>((bars, to, from) => {
+    bars[to] = lastYear[from];
+    return bars;
+  }, []);
+  const added = lastYear.length;
+
+  return (
+    <g>
+      <g opacity="0.5">
+        <rect x="70" y="62" width="120" height="176" rx="6" className="fill-surface stroke-current" />
+        {lastYear.map((length, index) => (
+          <path key={index} d={`M86 ${row(index)}h${length}`} className="stroke-current" strokeWidth="5" />
+        ))}
+      </g>
+      <rect x="290" y="62" width="120" height="176" rx="6" className="fill-surface stroke-current" />
+      {thisYear.map((length, index) => (
+        <path key={index} d={`M306 ${row(index)}h${length}`} className="stroke-current" strokeWidth="5" opacity="0.7" />
+      ))}
+      {/* The new question has nothing to carry over. */}
+      <path d={`M306 ${row(added)}h56`} className="stroke-current" strokeWidth="5" strokeDasharray="6 5" opacity="0.7" />
+      {movedTo.map((to, from) => {
+        const lit = from === matched;
+        return (
+          <g key={from} className={lit ? "stroke-accent" : "stroke-current"}>
+            <path
+              d={`M190 ${row(from)}C240 ${row(from)} 240 ${row(to)} 290 ${row(to)}`}
+              strokeWidth={lit ? 1.75 : 1}
+              opacity={lit ? 1 : 0.4}
+            />
+            {lit && <path d={`M306 ${row(to)}h${thisYear[to]}`} strokeWidth="5" />}
+            {lit && <circle cx="392" cy={row(to)} r="4.5" className="fill-accent" />}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
 const motifs = [ridges, orbits, traces, blocks];
+/** Drawings made for one project each. */
+const named = { trade: tradePlan, carry: carriedForward };
 
 export function Cover({
   slug,
@@ -222,11 +273,11 @@ export function Cover({
   slug: string;
   image?: string;
   /** Forces a drawing style; by default the slug picks one. */
-  motif?: number | "trade";
+  motif?: number | keyof typeof named;
   className?: string;
 }) {
   const random = seeded(slug);
-  const draw = motif === "trade" ? tradePlan : motifs[(motif ?? random.seed) % motifs.length];
+  const draw = typeof motif === "string" ? named[motif] : motifs[(motif ?? random.seed) % motifs.length];
 
   return (
     <div className={`relative overflow-hidden rounded-[10px] border border-line bg-surface text-muted ${className}`}>

@@ -22,9 +22,10 @@ export type ProjectMeta = {
   cover?: string;
   /**
    * Optional: force a generated cover style (0 ridges, 1 orbits, 2 traces,
-   * 3 blocks), or "trade" for the candlestick trade plan.
+   * 3 blocks), or a drawing made for one project: "trade" (candlestick trade
+   * plan) or "carry" (last year's form matched to this year's).
    */
-  motif?: number | "trade";
+  motif?: number | "trade" | "carry";
 };
 
 export type Project = ProjectMeta & { slug: string };
