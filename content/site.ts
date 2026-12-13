@@ -11,7 +11,7 @@ export const site = {
    * While true, search engines are asked not to index the site and the footer
    * says the content is a draft. Set to false once the placeholders are gone.
    */
-  draft: true,
+  draft: false,
 
   url: "https://ghassanayoub.com",
   name: "Ghassan Ayoub",
