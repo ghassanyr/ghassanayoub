@@ -97,3 +97,19 @@ test("nothing scrolls sideways on a small phone", async ({ page }) => {
     expect(overflow, path).toBeLessThanOrEqual(0);
   }
 });
+
+test("each page names its own canonical address and keeps the feed link", async ({ page }) => {
+  for (const path of ["/", "/projects", "/about", "/projects/doochy"]) {
+    await page.goto(path);
+    const canonical = await page.locator("link[rel='canonical']").getAttribute("href");
+    expect(new URL(canonical!).pathname, path).toBe(path);
+    await expect(page.locator("link[type='application/rss+xml']"), path).toHaveCount(1);
+  }
+});
+
+test("the home page describes its owner to search engines", async ({ page }) => {
+  await page.goto("/");
+  const data = JSON.parse(await page.locator("script[type='application/ld+json']").innerText());
+  expect(data["@type"]).toBe("Person");
+  expect(data.sameAs.length).toBeGreaterThan(0);
+});

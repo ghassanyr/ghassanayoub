@@ -6,6 +6,7 @@ import { Cover } from "@/components/cover";
 import { Page } from "@/components/page";
 import { StatusBadge } from "@/components/status";
 import { getProjects, loadProject, yearOf } from "@/lib/projects";
+import { alternates } from "@/lib/seo";
 
 // Only the slugs that exist at build time; anything else is a 404.
 export const dynamicParams = false;
@@ -17,7 +18,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = (await getProjects()).find((entry) => entry.slug === slug);
-  return project ? { title: project.title, description: project.summary } : {};
+  if (!project) return {};
+  return { title: project.title, description: project.summary, alternates: alternates(`/projects/${slug}`) };
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {

@@ -1,10 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Glide } from "@/components/glide";
 import { LinkedText } from "@/components/linked-text";
 import { Page } from "@/components/page";
+import { PersonJsonLd } from "@/components/person-json-ld";
 import { ProjectCard, type CardShape } from "@/components/project-card";
 import { site } from "@/content/site";
 import { getProjects } from "@/lib/projects";
+import { alternates } from "@/lib/seo";
+
+export const metadata: Metadata = { alternates: alternates("/") };
 
 /** Six fills the grid exactly: the large card, two beside it, one row of three. */
 const HOME_LIMIT = 6;
@@ -47,6 +52,7 @@ export default async function Home() {
 
   return (
     <Page>
+      <PersonJsonLd />
       <section>
         <h1 className="rise text-[clamp(2.75rem,9vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.045em]">
           {site.name}

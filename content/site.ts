@@ -16,6 +16,7 @@ export const site = {
   url: "https://ghassanayoub.com",
   name: "Ghassan Ayoub",
   description: "Computer engineering student building web and blockchain projects.",
+  university: "Fenerbahçe University",
 
   intro: "I build web and blockchain projects, usually things I wished existed.",
   now: "Building doochy.net, a market analysis workspace",

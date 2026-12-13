@@ -3,9 +3,11 @@ import { Glide } from "@/components/glide";
 import { LinkedText } from "@/components/linked-text";
 import { Page } from "@/components/page";
 import { site } from "@/content/site";
+import { alternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "About",
+  alternates: alternates("/about"),
   description: `Who ${site.name} is, and how they got here.`,
 };
 

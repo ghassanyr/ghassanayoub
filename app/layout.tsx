@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { InlineScript } from "@/components/inline-script";
 import { site } from "@/content/site";
+import { alternates } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   description: site.description,
   openGraph: { type: "website", siteName: site.name, locale: "en_US" },
   twitter: { card: "summary_large_image" },
-  alternates: { types: { "application/rss+xml": "/feed.xml" } },
+  alternates: alternates(),
   robots: site.draft ? { index: false, follow: false } : undefined,
 };
 
