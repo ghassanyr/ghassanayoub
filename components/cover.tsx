@@ -152,6 +152,65 @@ function blocks(random: Random) {
     });
 }
 
+/**
+ * A trade plan: price working around an entry zone, with two stops below and
+ * three targets above. Drawn by hand for a trading project, so it is picked by
+ * name and left out of the random pool.
+ */
+function tradePlan() {
+  // Open of the first candle, then [close, wick above, wick below] for each.
+  // These are SVG heights, so a smaller number is a higher price.
+  const first = 150;
+  const candles = [
+    [166, 8, 6], [180, 5, 8], [170, 9, 5], [190, 6, 7], [198, 7, 10],
+    [182, 5, 9], [172, 10, 4], [184, 7, 8], [176, 6, 5], [158, 8, 7],
+    [168, 7, 9], [146, 9, 5], [134, 6, 6], [148, 8, 7], [128, 5, 6],
+    [118, 9, 5], [130, 6, 8], [106, 8, 5], [112, 7, 6],
+  ];
+  const targets = [
+    { y: 108, opacity: 0.9 },
+    { y: 84, opacity: 0.65 },
+    { y: 60, opacity: 0.45 },
+  ];
+  const stops = [214, 238];
+  const x = (index: number) => 70 + index * 19;
+
+  return (
+    <g>
+      <rect x="0" y="164" width={WIDTH} height="22" className="fill-accent" fillOpacity="0.13" />
+      <path d={`M0 164H${WIDTH}M0 186H${WIDTH}`} className="stroke-accent" strokeOpacity="0.45" />
+      {targets.map(({ y, opacity }) => (
+        <path key={y} d={`M0 ${y}H${WIDTH}`} className="stroke-accent" strokeDasharray="7 6" strokeOpacity={opacity} />
+      ))}
+      {stops.map((y) => (
+        <path key={y} d={`M0 ${y}H${WIDTH}`} className="stroke-current" strokeDasharray="4 5" strokeWidth="1.5" />
+      ))}
+      {candles.map(([close, above, below], index) => {
+        const open = index === 0 ? first : candles[index - 1][0];
+        const top = Math.min(open, close);
+        const bottom = Math.max(open, close);
+        const rising = close < open;
+        return (
+          <g key={index} className="stroke-current" strokeOpacity="0.75">
+            <path d={`M${x(index)} ${top - above}V${bottom + below}`} />
+            {/* Rising candles are hollow, falling ones solid. */}
+            <rect
+              x={x(index) - 5}
+              y={top}
+              width="10"
+              height={bottom - top}
+              className={rising ? "fill-surface" : "fill-current"}
+              fillOpacity={rising ? 1 : 0.75}
+            />
+          </g>
+        );
+      })}
+      {/* Where price first reached target one. */}
+      <circle cx={x(17)} cy="108" r="4.5" className="fill-accent" />
+    </g>
+  );
+}
+
 const motifs = [ridges, orbits, traces, blocks];
 
 export function Cover({
@@ -163,11 +222,11 @@ export function Cover({
   slug: string;
   image?: string;
   /** Forces a drawing style; by default the slug picks one. */
-  motif?: number;
+  motif?: number | "trade";
   className?: string;
 }) {
   const random = seeded(slug);
-  const draw = motifs[(motif ?? random.seed) % motifs.length];
+  const draw = motif === "trade" ? tradePlan : motifs[(motif ?? random.seed) % motifs.length];
 
   return (
     <div className={`relative overflow-hidden rounded-[10px] border border-line bg-surface text-muted ${className}`}>

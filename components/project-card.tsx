@@ -50,7 +50,7 @@ export function ProjectCard({ project, shape = "grid" }: { project: Project; sha
         <p className={`text-pretty text-muted ${shape === "large" ? "max-w-md text-base" : "text-sm leading-relaxed"}`}>
           {summary}
         </p>
-        <p className="label mt-1 truncate">
+        <p className="label mt-1">
           {yearOf(project)} · {stack.join(" / ")}
         </p>
       </div>

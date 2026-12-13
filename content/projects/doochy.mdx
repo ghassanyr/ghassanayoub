@@ -1,0 +1,53 @@
+export const meta = {
+  title: "Doochy",
+  summary: "A market workspace: read the chart, track setups published before they play out, and review your own trades.",
+  status: "live",
+  date: "2026-09-14",
+  role: "Design and development",
+  stack: ["TypeScript", "React", "Express", "MongoDB"],
+  links: [
+    { label: "Visit doochy.net", href: "https://doochy.net" },
+    { label: "cTrader plugin", href: "https://ctrader.com/products/6883" },
+  ],
+  featured: true,
+  order: 1,
+  motif: "trade",
+};
+
+Doochy puts market analysis, trade setups, your broker account and your journal
+side by side, so the idea, the trade and the review sit in one place.
+
+## What it does
+
+- **Reads the market:** live multi-timeframe structure, indicator ratings,
+  breakouts, session notes and an economic calendar with sentiment.
+- **Drafts setups:** pick a symbol and timeframe to get an entry range, stops and
+  targets from live candles, or a plain "no trade" when the timeframes disagree.
+  It also runs inside cTrader as a plugin.
+- **Connects to brokers:** manage positions and orders on cTrader. MT5 accounts
+  connect read-only.
+- **Reviews your trading:** closed deals import into a journal, an AI coach reads
+  it, and a daily briefing sums up your watchlist.
+- **Trains the eye:** daily drills on anonymous past charts, and price alerts
+  over Telegram.
+
+## How it works
+
+- **Results are not typed in.** Every signal is published with its entry, targets
+  and stop before it plays out, then closed automatically on price.
+- **No peeking at the future.** Breakout detection and drills only use candles
+  that had already closed.
+- **AI writes, code counts.** The figures in the briefing and coach come from your
+  records. AI only writes them up, and both still work without it.
+- **It never trades for you.** Every order on an account is one you placed.
+
+## How it started
+
+It grew out of a personal trading project. The first version of this app did one
+job: show positions and pending orders across several cTrader accounts in a
+browser. Analysis, signals and the journal were built on top.
+
+## Where it stands
+
+Live at doochy.net, with a Pro plan that can be paid in crypto through BTCPay
+Server or MetaMask.
