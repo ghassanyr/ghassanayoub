@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { Page } from "@/components/page";
 import { ProjectCard } from "@/components/project-card";
 import { ProjectFilter } from "@/components/project-filter";
+import { site } from "@/content/site";
 import { getProjects } from "@/lib/projects";
 import { alternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Projects",
   alternates: alternates("/projects"),
-  description: "What I have built and what I am building.",
+  description: site.search.projects,
 };
 
 export default async function Projects() {

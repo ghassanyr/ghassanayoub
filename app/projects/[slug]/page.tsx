@@ -19,7 +19,11 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   const { slug } = await params;
   const project = (await getProjects()).find((entry) => entry.slug === slug);
   if (!project) return {};
-  return { title: project.title, description: project.summary, alternates: alternates(`/projects/${slug}`) };
+  return {
+    title: project.searchTitle ?? project.title,
+    description: project.summary,
+    alternates: alternates(`/projects/${slug}`),
+  };
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {

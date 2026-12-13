@@ -8,7 +8,7 @@ import { alternates } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "About",
   alternates: alternates("/about"),
-  description: `Who ${site.name} is, and how they got here.`,
+  description: site.search.about,
 };
 
 export default function About() {

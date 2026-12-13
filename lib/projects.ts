@@ -7,6 +7,8 @@ export type Status = "live" | "building" | "done";
 
 export type ProjectMeta = {
   title: string;
+  /** Optional longer title for search results and the browser tab. */
+  searchTitle?: string;
   summary: string;
   status: Status;
   /** ISO date. Gives the year shown on the site and the RSS publish date. */

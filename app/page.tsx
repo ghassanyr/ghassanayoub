@@ -9,7 +9,11 @@ import { site } from "@/content/site";
 import { getProjects } from "@/lib/projects";
 import { alternates } from "@/lib/seo";
 
-export const metadata: Metadata = { alternates: alternates("/") };
+export const metadata: Metadata = {
+  title: { absolute: site.search.homeTitle },
+  description: site.search.home,
+  alternates: alternates("/"),
+};
 
 /** Six fills the grid exactly: the large card, two beside it, one row of three. */
 const HOME_LIMIT = 6;

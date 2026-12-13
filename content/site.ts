@@ -18,6 +18,14 @@ export const site = {
   description: "Computer engineering student building web and blockchain projects.",
   university: "Fenerbahçe University",
 
+  /** Shown in search results and browser tabs, not on the pages themselves. */
+  search: {
+    homeTitle: "Ghassan Ayoub · Computer engineering student",
+    home: "Ghassan Ayoub is a computer engineering student at Fenerbahçe University who builds web and blockchain projects.",
+    about: "About Ghassan Ayoub: computer engineering at Fenerbahçe University, web development, blockchain and IEEE web and IT work.",
+    projects: "Projects by Ghassan Ayoub, including Doochy, a market analysis workspace, and a client portal for a UK accounting firm.",
+  },
+
   intro: "I build web and blockchain projects, usually things I wished existed.",
   now: "Building doochy.net, a market analysis workspace",
 
