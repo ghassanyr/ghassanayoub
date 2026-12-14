@@ -261,54 +261,67 @@ function carriedForward() {
 }
 
 /**
- * A student branch: seven departments around its name, one of them lit. Drawn by
- * hand for the branch's website, so it is picked by name like the trade plan.
+ * A participation certificate from the student branch: its name, the attendee's
+ * line picked out, a seal and a QR code. Drawn by hand for the branch's website,
+ * so it is picked by name like the trade plan.
  */
-function branchMap() {
-  // Centre of each department, clockwise from the top left. They stay between
-  // y 52 and 248, which is all the wide cover on the project page shows.
-  const departments = [
-    [126, 84], [240, 70], [354, 84], [398, 150],
-    [316, 228], [164, 228], [82, 150],
+function certificate() {
+  // It stays between y 52 and 248, which is all the wide cover on the project
+  // page shows.
+  const cell = 5;
+  // Loose modules of the code, as [column, row], between its three corner squares.
+  const modules = [
+    [4, 0], [4, 2], [0, 4], [2, 4], [3, 4], [5, 4], [7, 4], [8, 4],
+    [4, 5], [6, 5], [5, 6], [8, 6], [4, 7], [6, 7], [7, 8], [4, 8],
   ];
-  const lit = 4;
+  const corners = [[0, 0], [6, 0], [0, 6]];
 
   return (
     <g>
-      {departments.map(([x, y], index) => (
-        <path
-          key={index}
-          d={`M240 150L${x} ${y}`}
-          className={index === lit ? "stroke-accent" : "stroke-current"}
-          strokeWidth={index === lit ? 1.75 : 1}
-          opacity={index === lit ? 1 : 0.4}
-        />
-      ))}
-      {departments.map(([x, y], index) => (
-        <g key={index} className={index === lit ? "stroke-accent" : "stroke-current"}>
-          <rect x={x - 22} y={y - 14} width="44" height="28" rx="6" className="fill-surface" />
-          <path d={`M${x - 10} ${y}h20`} strokeWidth="5" opacity={index === lit ? 1 : 0.6} />
-        </g>
-      ))}
-      <rect x="166" y="120" width="148" height="60" rx="8" className="fill-surface stroke-current" />
+      <rect x="96" y="56" width="288" height="188" rx="8" className="fill-surface stroke-current" />
+      <rect x="105" y="65" width="270" height="170" rx="4" className="stroke-current" opacity="0.35" />
       <text
         x="240"
-        y="158"
+        y="100"
         textAnchor="middle"
         className="fill-ink font-mono"
-        fontSize="23"
+        fontSize="22"
         fontWeight="600"
         stroke="none"
       >
         IEEE FBU
       </text>
+      <path d="M212 114h56" className="stroke-current" opacity="0.6" />
+      {/* The attendee's name. */}
+      <path d="M180 143h120" className="stroke-accent" strokeWidth="7" />
+      <path d="M150 156h180" className="stroke-current" opacity="0.4" />
+      <path d="M170 170h140M196 181h88" className="stroke-current" strokeWidth="4" opacity="0.35" />
+
+      {/* Seal, with its two ribbon tails. */}
+      <g className="stroke-accent">
+        <path d="M134 213l-6 17 8-4 5 7 4-17M150 213l6 17-8-4-5 7-4-17" strokeLinejoin="round" />
+        <circle cx="142" cy="202" r="17" className="fill-surface" />
+        <circle cx="142" cy="202" r="10" opacity="0.5" />
+      </g>
+
+      <g transform="translate(314 180)" className="fill-current" stroke="none" opacity="0.8">
+        {corners.map(([column, row]) => (
+          <g key={`${column}-${row}`} transform={`translate(${column * cell} ${row * cell})`}>
+            <rect x="0.75" y="0.75" width="13.5" height="13.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+            <rect x={cell} y={cell} width={cell} height={cell} />
+          </g>
+        ))}
+        {modules.map(([column, row]) => (
+          <rect key={`${column}-${row}`} x={column * cell} y={row * cell} width={cell} height={cell} />
+        ))}
+      </g>
     </g>
   );
 }
 
 const motifs = [ridges, orbits, traces, blocks];
 /** Drawings made for one project each. */
-const named = { trade: tradePlan, carry: carriedForward, branch: branchMap };
+const named = { trade: tradePlan, carry: carriedForward, certificate };
 
 export function Cover({
   slug,
