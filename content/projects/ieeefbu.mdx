@@ -1,0 +1,44 @@
+export const meta = {
+  title: "IEEE FBU",
+  searchTitle: "IEEE FBU: student branch website and tools",
+  summary: "The website of IEEE Fenerbahçe's student branch, with its meetings, tasks, certificates and documents built in.",
+  status: "live",
+  date: "2026-09-30",
+  role: "Lead developer",
+  stack: ["TypeScript", "Next.js", "PostgreSQL", "Drizzle"],
+  links: [{ label: "Visit ieeefbu.com", href: "https://ieeefbu.com" }],
+  featured: true,
+  order: 3,
+  motif: "branch",
+};
+
+ieeefbu.com is the public site of the IEEE Fenerbahçe University Student Branch
+and the place its team works from. I led the build, with help from the branch's
+web and IT team. The interface is in Turkish.
+
+## What it does
+
+- **Shows the branch:** events with a calendar, news, projects, team, alumni,
+  podcast and a join page.
+- **Issues certificates:** attendees scan a QR code and leave their name, an
+  admin checks it, and a PDF certificate goes out by email.
+- **Takes attendance:** members check in to meetings by QR code within a set
+  time window, and admins keep the history.
+- **Tracks tasks:** a shared board with priorities, due dates and several
+  assignees, who are emailed when added.
+- **Keeps documents:** a private library with folders and a trash that empties
+  after seven days.
+- **Edits without code:** admins manage members and events, and build event
+  pages from blocks.
+
+## How it started
+
+The branch had a static site, where changing content meant changing files. The
+rebuild moved the content into a database that admins edit themselves, and put
+the branch's day-to-day work in the same place.
+
+## Where it stands
+
+Live at ieeefbu.com, with 36 events, 35 team profiles across seven departments
+and 41 files in the document library. At one event, more than 100 people asked
+for a certificate.

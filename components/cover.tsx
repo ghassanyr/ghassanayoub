@@ -260,9 +260,55 @@ function carriedForward() {
   );
 }
 
+/**
+ * A student branch: seven departments around its name, one of them lit. Drawn by
+ * hand for the branch's website, so it is picked by name like the trade plan.
+ */
+function branchMap() {
+  // Centre of each department, clockwise from the top left. They stay between
+  // y 52 and 248, which is all the wide cover on the project page shows.
+  const departments = [
+    [126, 84], [240, 70], [354, 84], [398, 150],
+    [316, 228], [164, 228], [82, 150],
+  ];
+  const lit = 4;
+
+  return (
+    <g>
+      {departments.map(([x, y], index) => (
+        <path
+          key={index}
+          d={`M240 150L${x} ${y}`}
+          className={index === lit ? "stroke-accent" : "stroke-current"}
+          strokeWidth={index === lit ? 1.75 : 1}
+          opacity={index === lit ? 1 : 0.4}
+        />
+      ))}
+      {departments.map(([x, y], index) => (
+        <g key={index} className={index === lit ? "stroke-accent" : "stroke-current"}>
+          <rect x={x - 22} y={y - 14} width="44" height="28" rx="6" className="fill-surface" />
+          <path d={`M${x - 10} ${y}h20`} strokeWidth="5" opacity={index === lit ? 1 : 0.6} />
+        </g>
+      ))}
+      <rect x="166" y="120" width="148" height="60" rx="8" className="fill-surface stroke-current" />
+      <text
+        x="240"
+        y="158"
+        textAnchor="middle"
+        className="fill-ink font-mono"
+        fontSize="23"
+        fontWeight="600"
+        stroke="none"
+      >
+        IEEE FBU
+      </text>
+    </g>
+  );
+}
+
 const motifs = [ridges, orbits, traces, blocks];
 /** Drawings made for one project each. */
-const named = { trade: tradePlan, carry: carriedForward };
+const named = { trade: tradePlan, carry: carriedForward, branch: branchMap };
 
 export function Cover({
   slug,
