@@ -45,7 +45,7 @@ export function ProjectCard({ project, shape = "grid" }: { project: Project; sha
               {title}
             </h3>
           </ViewTransition>
-          <StatusBadge status={status} />
+          <StatusBadge status={status} url={project.links[0]?.href} />
         </div>
         <p className={`text-pretty text-muted ${shape === "large" ? "max-w-md text-base" : "text-sm leading-relaxed"}`}>
           {summary}

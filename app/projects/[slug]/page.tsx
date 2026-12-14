@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   const facts = [
     { term: "year", value: yearOf(project) },
-    { term: "status", value: <StatusBadge status={project.status} className="!text-sm !text-ink" /> },
+    { term: "status", value: <StatusBadge status={project.status} url={project.links[0]?.href} detailed className="!text-sm !text-ink" /> },
     { term: "role", value: project.role },
     { term: "stack", value: project.stack.join(", ") },
   ];

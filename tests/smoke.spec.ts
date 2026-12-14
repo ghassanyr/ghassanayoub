@@ -142,3 +142,45 @@ test("dots light up around the mouse and fade when it leaves", async ({ page }) 
   await page.locator("html").dispatchEvent("pointerleave");
   await expect(glow).not.toHaveAttribute("data-on", "");
 });
+
+test("the CV downloads and is kept out of search results", async ({ page, request }) => {
+  await page.goto("/about");
+  const href = (await page.getByRole("link", { name: /Download CV/ }).getAttribute("href"))!;
+  const response = await request.get(href);
+  expect(response.status()).toBe(200);
+  expect(response.headers()["x-robots-tag"]).toBe("noindex");
+});
+
+test("a timeline entry opens its project from anywhere on its row", async ({ page, request }) => {
+  await page.goto("/about");
+  const rows = page.locator("section[aria-labelledby='timeline'] li:has(a[href^='/projects/'])");
+  expect(await rows.count()).toBeGreaterThan(0);
+  for (const link of await rows.locator("a[href^='/projects/']").all()) {
+    const href = (await link.getAttribute("href"))!;
+    expect((await request.get(href)).status(), href).toBe(200);
+  }
+  const href = (await rows.first().locator("a[href^='/projects/']").getAttribute("href"))!;
+  await rows.first().click({ position: { x: 20, y: 20 } });
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+});
+
+test("a project that stops answering says so", async ({ page }) => {
+  await page.route("**/status.json", (route) =>
+    route.fulfill({ json: { "https://doochy.net": { ok: false, answeredAgo: 1200 } } }),
+  );
+  await page.goto("/projects/doochy");
+  await expect(page.getByText("not answering")).toBeVisible();
+  await expect(page.getByText("last answered 20 min ago")).toBeVisible();
+});
+
+test("each page seen is reported once, including in-site clicks", async ({ page }) => {
+  const seen: string[] = [];
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.pathname === "/hit") seen.push(url.searchParams.get("p")!);
+  });
+  await page.goto("/");
+  await expect.poll(() => seen).toEqual(["/"]);
+  await page.locator("header a[href='/about']").click();
+  await expect.poll(() => seen).toEqual(["/", "/about"]);
+});

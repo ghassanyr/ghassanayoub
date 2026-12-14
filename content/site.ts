@@ -4,7 +4,13 @@
  */
 
 export type Link = { label: string; href: string };
-export type TimelineEntry = { year: string; title: string; detail: string };
+export type TimelineEntry = {
+  year: string;
+  title: string;
+  detail: string;
+  /** A file name in content/projects/, without ".mdx": the entry then opens it. */
+  project?: string;
+};
 export type Certificate = {
   title: string;
   issuer: string;
@@ -33,6 +39,9 @@ export const site = {
     projects: "Projects by Ghassan Ayoub, including Doochy, a market analysis workspace, and a client portal for a UK accounting firm.",
   },
 
+  /** A file in public/, offered on the About page. Empty hides the button. */
+  cv: "/Ghassan-Ayoub-CV.pdf",
+
   intro: "I build web and blockchain projects, usually things I wished existed.",
   now: "Building doochy.net, a market analysis workspace",
 
@@ -48,9 +57,9 @@ export const site = {
   ] as Link[],
 
   timeline: [
-    { year: "2026", title: "Doochy", detail: "Started as a personal trading project, now a market analysis workspace at doochy.net" },
-    { year: "2026", title: "IEEE Webmaster & IT Lead", detail: "Leading the web and IT team at the university's IEEE student branch, built ieeefbu.com along with team members" },
-    { year: "2025", title: "First production app", detail: "Built the digital tax platform for Red & Black Finance UK, redblackfinance.com" },
+    { year: "2026", title: "Doochy", detail: "Started as a personal trading project, now a market analysis workspace at doochy.net", project: "doochy" },
+    { year: "2026", title: "IEEE Webmaster & IT Lead", detail: "Leading the web and IT team at the university's IEEE student branch, built ieeefbu.com along with team members", project: "ieeefbu" },
+    { year: "2025", title: "First production app", detail: "Built the digital tax platform for Red & Black Finance UK, redblackfinance.com", project: "redblackfinance" },
     { year: "2025", title: "Joined IEEE", detail: "Began computer engineering at Fenerbahçe University and joined its IEEE branch" },
     { year: "2023", title: "Where it started", detail: "Began exploring web3 & blockchain technologies" },
   ] as TimelineEntry[],

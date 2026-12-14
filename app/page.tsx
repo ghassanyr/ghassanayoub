@@ -132,10 +132,23 @@ export default async function Home() {
           {recent.map((entry) => (
             <li
               key={entry.year + entry.title}
-              className="grid grid-cols-[3.5rem_1fr] items-baseline gap-3 py-3.5"
+              className="group relative grid grid-cols-[3.5rem_1fr] items-baseline gap-3 py-3.5"
             >
               <span className="label tabular-nums">{entry.year}</span>
-              <span className="text-sm">{entry.title}</span>
+              {entry.project ? (
+                // The ::after stretches the link over the whole row.
+                <Link href={`/projects/${entry.project}`} className="text-sm after:absolute after:inset-0">
+                  {entry.title}{" "}
+                  <span
+                    aria-hidden="true"
+                    className="inline-block text-accent transition-transform duration-300 ease-bench group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </Link>
+              ) : (
+                <span className="text-sm">{entry.title}</span>
+              )}
             </li>
           ))}
         </ol>
