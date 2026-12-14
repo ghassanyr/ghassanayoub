@@ -1,3 +1,5 @@
+import home from "./redblackfinance/home.webp";
+
 export const meta = {
   title: "RedBlack Finance",
   searchTitle: "RedBlack Finance: website and client portal",
@@ -10,6 +12,13 @@ export const meta = {
   featured: true,
   order: 2,
   motif: "carry",
+  shots: [
+    {
+      image: home,
+      alt: "RedBlack Finance's public home page",
+      caption: "Public website; the client portal is behind the login",
+    },
+  ],
 };
 
 Red & Black Finance UK wanted to go digital and leave behind the slower, traditional way of
@@ -29,6 +38,15 @@ website.
   status.
 - **Shares documents:** clients view and download what the firm sends them.
 
+## The hard part
+
+**Using SharePoint as the file manager** was the hardest problem. I tried every
+other route before settling on Microsoft's Graph API, the only one that proved
+reliable.
+
+**Matching previous years to this one** was the other. A client's earlier answers
+have to find their place among the current year's questions, which do not line up
+neatly, so AI does the matching.
 
 ## Where it stands
 

@@ -4,3 +4,5 @@ next-env.d.ts
 *.tsbuildinfo
 test-results/
 .env*
+# Unedited originals, which may show private details.
+temporary/

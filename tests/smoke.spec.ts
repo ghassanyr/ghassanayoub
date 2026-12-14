@@ -184,3 +184,17 @@ test("each page seen is reported once, including in-site clicks", async ({ page 
   await page.locator("header a[href='/about']").click();
   await expect.poll(() => seen).toEqual(["/", "/about"]);
 });
+
+test("a screenshot opens at full size and closes again", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/projects/doochy");
+  const viewer = page.getByRole("dialog");
+  await page.getByRole("button", { name: /^Enlarge/ }).first().click();
+  await expect(viewer.getByRole("img")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(viewer).toBeHidden();
+  await page.getByRole("button", { name: /^Enlarge/ }).nth(1).click();
+  await viewer.click();
+  await expect(viewer).toBeHidden();
+  expect(errors).toEqual([]);
+});

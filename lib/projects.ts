@@ -1,6 +1,7 @@
 import { readdir } from "node:fs/promises";
 import path from "node:path";
 import { cache, type ComponentType } from "react";
+import type { Shot } from "@/components/screenshots";
 import type { Link } from "@/content/site";
 
 export type Status = "live" | "building" | "done";
@@ -22,6 +23,8 @@ export type ProjectMeta = {
   order: number;
   /** Optional image in public/, replacing the generated cover. */
   cover?: string;
+  /** Screenshots for the case study, imported at the top of the project file. */
+  shots?: Shot[];
   /**
    * Optional: force a generated cover style (0 ridges, 1 orbits, 2 traces,
    * 3 blocks), or a drawing made for one project: "trade" (candlestick trade

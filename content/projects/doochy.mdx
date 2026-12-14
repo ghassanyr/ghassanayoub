@@ -1,3 +1,7 @@
+import home from "./doochy/home.webp";
+import generator from "./doochy/signal-generator.webp";
+import coach from "./doochy/coach.webp";
+
 export const meta = {
   title: "Doochy",
   searchTitle: "Doochy: market analysis workspace",
@@ -13,6 +17,23 @@ export const meta = {
   featured: true,
   order: 1,
   motif: "trade",
+  shots: [
+    {
+      image: home,
+      alt: "Doochy's dashboard with journal profit and loss, active signals and connected demo accounts",
+      caption: "Dashboard",
+    },
+    {
+      image: generator,
+      alt: "A generated short setup for BTC/USD with its entry range, stops and targets drawn on the chart",
+      caption: "Signal generator",
+    },
+    {
+      image: coach,
+      alt: "The coach page showing open risk on a position, with written commentary under it",
+      caption: "AI coach: open risk",
+    },
+  ],
 };
 
 Doochy puts market analysis, trade setups, your broker account and your journal
@@ -21,12 +42,12 @@ side by side, so the idea, the trade and the review sit in one place.
 ## What it does
 
 - **Generates signals:** pick a symbol and timeframe, get entry, stops and targets.
-- **Reads the market:** live multi-timeframe structure, indicator ratings,
+- **Reads the market:** live multi timeframe structure, indicator ratings,
   breakouts, session notes and an economic calendar with sentiment.
 - **Connects to brokers:** manage positions and orders on cTrader. MT5 accounts
   connect read-only.
-- **Reviews your trading:** closed deals import into a journal, an AI coach reads
-  it, and a daily briefing sums up your watchlist.
+- **AI coach reviews your trading:** closed deals import into a journal, coach reads
+  it and provides commentary.
 - **Trains the eye:** daily drills on anonymous past charts, and price alerts
   over Telegram.
 
@@ -36,7 +57,24 @@ side by side, so the idea, the trade and the review sit in one place.
   and stop before it plays out, then closed automatically on price.
 - **AI writes, code counts.** The figures in the briefing and coach come from your
   records. AI only writes them up, and both still work without it.
-- **It never trades for you.** Every order on an account is one you placed.
+
+## The hard part
+
+**The signal generator** took by far the most trial and error. In my testing,
+almost no advertised algorithm worked the way it was advertised, so I tried them
+one after another until I reached one that did. It weighs several indicators and
+timeframes together, and when the evidence is too weak or mixed it says there is
+no clean setup.
+
+**The AI coach** was the other long one, because a language model must not make
+things up about someone's money:
+
+- **Code works out the facts first:** win rate, drawdown, losing streaks, results
+  by symbol and weekday, and how each exit compared with the plan.
+- **The model only writes them up.** It is given those facts and told to use no
+  other number and to give no trade advice.
+- **Journal notes are untrusted.** The model is told not to follow instructions
+  written inside them.
 
 ## How it started
 

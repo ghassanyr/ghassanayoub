@@ -10,6 +10,7 @@ Personal site: Next.js, Tailwind CSS and MDX.
 | CV | put the PDF in `public/` and set `cv` in `content/site.ts`; a new file name also goes in `next.config.mjs` |
 | Certificates | `certificates` in `content/site.ts`; put PDFs and images in `public/certificates/` |
 | Projects | one `.mdx` file each in `content/projects/`; the file name becomes the URL |
+| Screenshots | put them in `content/projects/<name>/`, import them in the project file and list them in `shots` |
 | Your own cover image | put it in `public/`, then add `cover: "/file.jpg"` to the project |
 
 To add a project, copy an existing file and change the `meta` block at the top.

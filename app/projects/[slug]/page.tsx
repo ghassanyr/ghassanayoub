@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { Cover } from "@/components/cover";
 import { Page } from "@/components/page";
+import { Screenshots } from "@/components/screenshots";
 import { StatusBadge } from "@/components/status";
 import { getProjects, loadProject, yearOf } from "@/lib/projects";
 import { alternates } from "@/lib/seo";
@@ -104,6 +105,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             ))}
           </ul>
         )}
+
+        {project.shots && <Screenshots shots={project.shots} />}
 
         <div className="prose mt-14 max-w-2xl">
           <Body />
