@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
+import { DotGlow } from "@/components/dot-glow";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { InlineScript } from "@/components/inline-script";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="relative isolate flex min-h-svh flex-col font-sans">
         <div aria-hidden="true" className="backdrop" />
+        <DotGlow />
         <a
           href="#main"
           className="sr-only rounded-lg bg-surface px-3 py-2 text-sm focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60]"

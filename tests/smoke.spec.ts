@@ -121,3 +121,24 @@ test("every certificate file linked from About exists", async ({ page, request }
     expect((await request.get(href)).status(), href).toBe(200);
   }
 });
+
+test("dots light up around the mouse and fade when it leaves", async ({ page }) => {
+  await page.goto("/");
+  const glow = page.locator(".dot-glow");
+  await expect(glow).not.toHaveAttribute("data-on", "");
+
+  // Retried, as the listener only exists once the page has hydrated.
+  await expect(async () => {
+    await page.mouse.move(200, 300);
+    await page.mouse.move(400, 320);
+    await expect(glow).toHaveAttribute("data-on", "", { timeout: 500 });
+  }).toPass();
+  const centre = async () => {
+    const box = (await glow.boundingBox())!;
+    return [Math.round(box.x + box.width / 2), Math.round(box.y + box.height / 2)];
+  };
+  await expect.poll(centre).toEqual([400, 320]);
+
+  await page.locator("html").dispatchEvent("pointerleave");
+  await expect(glow).not.toHaveAttribute("data-on", "");
+});

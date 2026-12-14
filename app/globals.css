@@ -97,6 +97,33 @@
   mask-image: radial-gradient(70% 90% at 50% 0%, #000 10%, transparent 75%);
 }
 
+/* A patch of dots on the grid's crossings, moved by components/dot-glow.tsx. */
+.dot-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 22rem;
+  height: 22rem;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  contain: strict;
+  background-image: radial-gradient(circle, var(--accent) 1.5px, transparent 2.25px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(closest-side, #000 15%, transparent);
+  transition: opacity 0.35s var(--ease);
+}
+
+.dot-glow[data-on] {
+  opacity: 1;
+}
+
+@media print {
+  .dot-glow {
+    display: none;
+  }
+}
+
 /* ── Small pieces ────────────────────────────────────────────────────────── */
 
 .label {
