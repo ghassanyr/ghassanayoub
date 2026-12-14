@@ -5,6 +5,13 @@
 
 export type Link = { label: string; href: string };
 export type TimelineEntry = { year: string; title: string; detail: string };
+export type Certificate = {
+  title: string;
+  issuer: string;
+  year: string;
+  /** The issuer's verification page, or a file such as "/certificates/name.pdf". */
+  href?: string;
+};
 
 export const site = {
   /**
@@ -35,9 +42,9 @@ export const site = {
   ],
 
   links: [
-    { label: "GitHub", href: "https://github.com/ghassanyr" },
     { label: "Email", href: "mailto:ghassan.ayoub@yandex.com" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/ghassan-ayoub-77474831a" }
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/ghassan-ayoub-77474831a" },
+    { label: "GitHub", href: "https://github.com/ghassanyr" },
   ] as Link[],
 
   timeline: [
@@ -47,4 +54,7 @@ export const site = {
     { year: "2025", title: "Joined IEEE", detail: "Began computer engineering at Fenerbahçe University and joined its IEEE branch" },
     { year: "2023", title: "Where it started", detail: "Began exploring web3 & blockchain technologies" },
   ] as TimelineEntry[],
+
+  /** Newest first. The About page leaves the section out while this is empty. */
+  certificates: [] as Certificate[],
 };

@@ -113,3 +113,11 @@ test("the home page describes its owner to search engines", async ({ page }) => 
   expect(data["@type"]).toBe("Person");
   expect(data.sameAs.length).toBeGreaterThan(0);
 });
+
+test("every certificate file linked from About exists", async ({ page, request }) => {
+  await page.goto("/about");
+  for (const link of await page.locator("section[aria-labelledby='certificates'] a[href^='/']").all()) {
+    const href = (await link.getAttribute("href"))!;
+    expect((await request.get(href)).status(), href).toBe(200);
+  }
+});

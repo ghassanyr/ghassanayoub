@@ -7,6 +7,7 @@ Personal site: Next.js, Tailwind CSS and MDX.
 | What | Where |
 |---|---|
 | Name, intro, "now" line, bio, timeline, contact links | `content/site.ts` |
+| Certificates | `certificates` in `content/site.ts`; put PDFs and images in `public/certificates/` |
 | Projects | one `.mdx` file each in `content/projects/`; the file name becomes the URL |
 | Your own cover image | put it in `public/`, then add `cover: "/file.jpg"` to the project |
 
