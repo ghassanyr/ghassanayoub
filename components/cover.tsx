@@ -3,6 +3,8 @@
  * same drawing, so every project looks finished without any artwork.
  */
 
+import { SharedClock } from "./shared-clock";
+
 const WIDTH = 480;
 const HEIGHT = 300;
 
@@ -154,7 +156,8 @@ function blocks(random: Random) {
 
 /**
  * A trade plan: price swinging out of an entry zone, with two red stops below and
- * three green targets above, each marked where price first reaches it. Drawn by
+ * three green targets above, each marked where price first reaches it. It plays
+ * on a loop; with reduced motion the finished chart is shown still. Drawn by
  * hand for a trading project, so it is picked by name and left out of the random
  * pool.
  */
@@ -176,13 +179,58 @@ function tradePlan() {
   const x = (index: number) => n(82 + index * 11.3);
   const openOf = (index: number) => (index === 0 ? first : candles[index - 1][0]);
   const highOf = (index: number) => Math.min(openOf(index), candles[index][0]) - candles[index][1];
+  const hits = targets.map((y) => candles.findIndex((_, index) => highOf(index) <= y));
+
+  // In seconds: candles form one after another, the chart holds, then fades.
+  const cycle = 10;
+  const start = 0.4;
+  const step = 0.14;
+  const fade = 9.2;
+  const gone = 9.7;
+  const at = (seconds: number) => `${n((seconds / cycle) * 100)}%`;
+  const formed = (index: number) => start + (index + 1) * step;
+  const play = (name: string) => `${name} ${cycle}s ease-out infinite`;
+
+  const keyframes = [
+    ...candles.map(
+      (_, i) => `@keyframes trade-candle-${i} {
+        0%, ${at(formed(i) - step)} { opacity: 0; transform: scaleY(0) }
+        ${at(formed(i) - step / 2)} { opacity: 1 }
+        ${at(formed(i))} { transform: scaleY(1) }
+        ${at(fade)} { opacity: 1 }
+        ${at(gone)}, 100% { opacity: 0; transform: scaleY(1) }
+      }`,
+    ),
+    ...hits.map(
+      (hit, i) => `@keyframes trade-line-${i} {
+        0%, ${at(formed(hit))} { stroke-opacity: 0.3 }
+        ${at(formed(hit) + 0.3)}, ${at(fade)} { stroke-opacity: 0.9 }
+        ${at(gone)}, 100% { stroke-opacity: 0.3 }
+      }
+      @keyframes trade-dot-${i} {
+        0%, ${at(formed(hit))} { opacity: 0; transform: scale(0) }
+        ${at(formed(hit) + 0.2)} { opacity: 1; transform: scale(1.7) }
+        ${at(formed(hit) + 0.45)} { transform: scale(1) }
+        ${at(fade)} { opacity: 1 }
+        ${at(gone)}, 100% { opacity: 0; transform: scale(1) }
+      }`,
+    ),
+  ].join("\n");
 
   return (
-    <g>
+    <SharedClock>
+      <style>{keyframes}</style>
       <rect x="0" y="164" width={WIDTH} height="22" className="fill-accent" fillOpacity="0.13" />
       <path d={`M0 164H${WIDTH}M0 186H${WIDTH}`} className="stroke-accent" strokeOpacity="0.45" />
-      {targets.map((y) => (
-        <path key={y} d={`M0 ${y}H${WIDTH}`} className="stroke-up" strokeDasharray="7 6" strokeOpacity="0.8" />
+      {targets.map((y, i) => (
+        <path
+          key={y}
+          d={`M0 ${y}H${WIDTH}`}
+          className="stroke-up"
+          strokeDasharray="7 6"
+          strokeOpacity="0.9"
+          style={{ animation: play(`trade-line-${i}`) }}
+        />
       ))}
       {stops.map((y) => (
         <path key={y} d={`M0 ${y}H${WIDTH}`} className="stroke-down" strokeDasharray="4 5" strokeOpacity="0.8" />
@@ -193,17 +241,29 @@ function tradePlan() {
         const bottom = Math.max(open, close);
         const rising = close < open;
         return (
-          <g key={index} className={rising ? "fill-up stroke-up" : "fill-down stroke-down"}>
+          // Each candle grows out of its open price, the way a live one does.
+          <g
+            key={index}
+            className={rising ? "fill-up stroke-up" : "fill-down stroke-down"}
+            style={{ transformOrigin: `0px ${open}px`, animation: play(`trade-candle-${index}`) }}
+          >
             <path d={`M${x(index)} ${top - above}V${bottom + below}`} strokeWidth="1.2" />
             <rect x={n(x(index) - 3.75)} y={top} width="7.5" height={bottom - top} rx="0.8" stroke="none" />
           </g>
         );
       })}
-      {targets.map((y) => {
-        const hit = candles.findIndex((_, index) => highOf(index) <= y);
-        return <circle key={y} cx={x(hit)} cy={y} r="4" className="fill-up stroke-surface" strokeWidth="1.5" />;
-      })}
-    </g>
+      {targets.map((y, i) => (
+        <circle
+          key={y}
+          cx={x(hits[i])}
+          cy={y}
+          r="4"
+          className="fill-up stroke-surface"
+          strokeWidth="1.5"
+          style={{ transformOrigin: `${x(hits[i])}px ${y}px`, animation: play(`trade-dot-${i}`) }}
+        />
+      ))}
+    </SharedClock>
   );
 }
 
