@@ -1,3 +1,4 @@
+import { Screenshot } from "@/components/screenshots";
 import home from "./doochy/home.webp";
 import generator from "./doochy/signal-generator.webp";
 import coach from "./doochy/coach.webp";
@@ -22,16 +23,6 @@ export const meta = {
       image: home,
       alt: "Doochy's dashboard with journal profit and loss, active signals and connected demo accounts",
       caption: "Dashboard",
-    },
-    {
-      image: generator,
-      alt: "A generated short setup for BTC/USD with its entry range, stops and targets drawn on the chart",
-      caption: "Signal generator",
-    },
-    {
-      image: coach,
-      alt: "The coach page showing open risk on a position, with written commentary under it",
-      caption: "AI coach: open risk",
     },
   ],
 };
@@ -66,6 +57,12 @@ one after another until I reached one that did. It weighs several indicators and
 timeframes together, and when the evidence is too weak or mixed it says there is
 no clean setup.
 
+<Screenshot
+  image={generator}
+  alt="A generated short setup for BTC/USD with its entry range, stops and targets drawn on the chart"
+  caption="Signal generator"
+/>
+
 **The AI coach** was the other long one, because a language model must not make
 things up about someone's money:
 
@@ -73,6 +70,12 @@ things up about someone's money:
   by symbol and weekday, and how each exit compared with the plan.
 - **The model only writes them up.** It is given those facts and told to use no
   other number and to give no trade advice.
+
+<Screenshot
+  image={coach}
+  alt="The coach page showing open risk on a position, with written commentary under it"
+  caption="AI coach: open risk"
+/>
 
 ## How it started
 

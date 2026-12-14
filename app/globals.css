@@ -365,6 +365,14 @@ html[data-intro] .rise {
   margin-top: 1.25rem;
 }
 
+.prose > :not(.shot) {
+  max-width: 42rem;
+}
+
+.prose > .shot {
+  margin-block: 2rem;
+}
+
 .prose h2 {
   margin-top: 3rem;
   color: var(--ink);
@@ -436,7 +444,7 @@ html[data-intro] .rise {
   padding: 0;
 }
 
-.prose img {
+.prose p > img {
   border: 1px solid var(--line);
   border-radius: 12px;
 }

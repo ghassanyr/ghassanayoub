@@ -108,7 +108,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
         {project.shots && <Screenshots shots={project.shots} />}
 
-        <div className="prose mt-14 max-w-2xl">
+        <div className="prose mt-14">
           <Body />
         </div>
       </article>

@@ -1,3 +1,4 @@
+import { Screenshot } from "@/components/screenshots";
 import home from "./ieeefbu/home.webp";
 import tasks from "./ieeefbu/tasks.webp";
 
@@ -18,11 +19,6 @@ export const meta = {
       image: home,
       alt: "The IEEE FBU home page in Turkish, over a group photo of the branch",
       caption: "Home page",
-    },
-    {
-      image: tasks,
-      alt: "The task board with columns for to do, in progress, in review and done",
-      caption: "Task board, names hidden",
     },
   ],
 };
@@ -45,6 +41,12 @@ web and IT team. The interface is in Turkish.
   after seven days.
 - **Edits without code:** admins manage members and events, and build event
   pages from blocks.
+
+<Screenshot
+  image={tasks}
+  alt="The task board with columns for to do, in progress, in review and done"
+  caption="Task board"
+/>
 
 ## How it started
 
