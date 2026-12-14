@@ -113,9 +113,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       {next && (
         <Link
           href={`/projects/${next.slug}`}
-          className="group mt-20 flex items-baseline justify-between gap-4 border-y border-line py-6"
+          className="group mt-20 flex justify-end border-y border-line py-6 text-right"
         >
-          <span className="label">next</span>
+          <span className="sr-only">Next project: </span>
           <span className="text-xl font-semibold tracking-[-0.02em]">
             {next.title}{" "}
             <span
