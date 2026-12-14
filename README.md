@@ -43,16 +43,7 @@ pm2 start ecosystem.config.js
 pm2 save                    # come back after a reboot
 ```
 
-First time only, to put it on the domain:
-
-```sh
-sudo certbot certonly --nginx -d ghassanayoub.com
-sudo cp deploy/nginx.conf /etc/nginx/sites-available/ghassanayoub
-sudo ln -s /etc/nginx/sites-available/ghassanayoub /etc/nginx/sites-enabled/
-sudo nginx -t && sudo systemctl reload nginx
-```
-
-To publish changes later:
+To publish changes:
 
 ```sh
 pnpm build && pm2 reload ghassanayoub
