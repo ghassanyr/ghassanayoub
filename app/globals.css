@@ -18,6 +18,8 @@
   --live: #17845c;
   --building: #a86a00;
   --done: #7a776e;
+  --up: #178a5e;
+  --down: #cc3d45;
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
@@ -35,6 +37,8 @@
   --live: #43d29a;
   --building: #f0b03f;
   --done: #8b8983;
+  --up: #3ecb93;
+  --down: #f0666d;
 }
 
 @theme inline {
@@ -47,6 +51,8 @@
   --color-muted: var(--muted);
   --color-faint: var(--faint);
   --color-accent: var(--accent);
+  --color-up: var(--up);
+  --color-down: var(--down);
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --ease-bench: var(--ease);
