@@ -1,0 +1,51 @@
+export const meta = {
+  title: "Sıçışmatik",
+  searchTitle: "Sıçışmatik: a bathroom habit game for friends (Android)",
+  summary: "An Android app where a group of friends logs its bathroom habits for points, with a weekly podium, crowns and a home-screen widget.",
+  status: "building",
+  date: "2026-12-22",
+  role: "Design and development",
+  stack: ["Kotlin", "Jetpack Compose", "PocketBase", "Firebase"],
+  links: [],
+  featured: false,
+  order: 5,
+  motif: "podium",
+};
+
+Sıçışmatik is a private game for a group of friends. Everyone logs their bathroom
+visits, points add up over the week, and whoever leads on Sunday night takes the
+crown. It is an Android app with a small server behind it.
+
+## What it does
+
+- **Scores the week:** each log is worth points, a podium shows who leads, and the
+  week restarts on Monday on the group's own clock.
+- **Keeps records:** crowns for the week's top spots, streaks, achievements and a
+  hall of fame of past winners.
+- **Plays in private groups:** up to eight, joined with a code or a link. Pets can
+  be in a group, and anyone can log for them.
+- **Nudges:** pokes between friends, reminders that never come at night, and a
+  walk reminder when a pet has not been out for eight hours.
+- **Sits on the home screen:** a widget shows who is leading and logs without
+  opening the app.
+- **Speaks two languages:** English and Turkish.
+
+## How it works
+
+- **The phone comes first.** A log appears at once and is saved on the phone, then
+  sent when there is signal, even if the app was closed.
+- **The server keeps score honest.** It turns away logs older than 48 hours or
+  dated in the future.
+- **Reminders are checked twice.** The server decides when to send one, but the
+  phone has the last word, because it may know of logs that have not been sent yet.
+
+## The hard part
+
+**Moving the first version's phones to accounts and groups** was the delicate
+part. The first version shared one key between everyone. Version two has Google
+sign-in and private groups, and the upgrade has a test of its own so that nobody
+loses their history.
+
+## Where it stands
+
+In development, and tried out by friends. Not in an app store.

@@ -375,9 +375,49 @@ function certificate() {
   );
 }
 
+/**
+ * The week's podium: four bars with a player above each, and a crown on the
+ * leader. Drawn by hand for the friends' game, so it is picked by name like
+ * the trade plan.
+ */
+function podium() {
+  const heights = [112, 92, 72, 54];
+  const width = 56;
+  const gap = 18;
+  const start = (480 - (4 * width + 3 * gap)) / 2;
+  const base = 240;
+  // Above the leader's player.
+  const crown = base - heights[0] - 32;
+
+  return (
+    <g>
+      {heights.map((height, index) => {
+        const x = start + index * (width + gap);
+        const top = base - height;
+        const leader = index === 0;
+        const middle = x + width / 2;
+        return (
+          <g key={index} className={leader ? "stroke-accent" : "stroke-current"} opacity={leader ? 1 : 0.55}>
+            <rect x={x} y={top} width={width} height={height} rx="6" className="fill-surface" />
+            <path d={`M${middle - 11} ${top + 20}h22`} strokeWidth="5" />
+            <circle cx={middle} cy={top - 16} r="10" className="fill-surface" />
+          </g>
+        );
+      })}
+      {/* The crown sits on the leader. */}
+      <path
+        d={`M${start + 12} ${crown}L${start + 8} ${crown - 16}L${start + 20} ${crown - 8}L${start + 28} ${crown - 20}L${start + 36} ${crown - 8}L${start + 48} ${crown - 16}L${start + 44} ${crown}Z`}
+        className="fill-surface stroke-accent"
+        strokeWidth="1.75"
+        strokeLinejoin="round"
+      />
+    </g>
+  );
+}
+
 const motifs = [ridges, orbits, traces, blocks];
 /** Drawings made for one project each. */
-const named = { trade: tradePlan, carry: carriedForward, certificate };
+const named = { trade: tradePlan, carry: carriedForward, certificate, podium };
 
 export function Cover({
   slug,
@@ -398,7 +438,7 @@ export function Cover({
     <div className={`relative overflow-hidden rounded-[10px] border border-line bg-surface text-muted ${className}`}>
       {image ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={image} alt="" className="absolute inset-0 size-full object-cover" />
+        <img src={image} alt="" className="absolute inset-0 size-full object-cover object-left-top" />
       ) : (
         <svg
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}

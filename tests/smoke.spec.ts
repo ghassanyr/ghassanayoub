@@ -30,7 +30,7 @@ test("the highlight follows the mouse and fades when it leaves", async ({ page }
 
 test("keyboard focus moves the highlight", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: /All projects/ }).focus();
+  await page.getByRole("link", { name: /All (\d+ )?projects/ }).focus();
   await page.keyboard.press("Tab");
   await expect(page.locator("main .glide-mark").first()).toHaveAttribute("data-on", "");
 });

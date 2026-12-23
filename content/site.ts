@@ -57,6 +57,7 @@ export const site = {
   ] as Link[],
 
   timeline: [
+    { year: "2026", title: "Servodata website", detail: "Rebuilding the company's site in English and Turkish", project: "servodata" },
     { year: "2026", title: "Doochy", detail: "Started as a personal trading project, now a market analysis workspace at doochy.net", project: "doochy" },
     { year: "2026", title: "IEEE Webmaster & IT Lead", detail: "Leading the web and IT team at the university's IEEE student branch, built ieeefbu.com along with team members", project: "ieeefbu" },
     { year: "2025", title: "First production app", detail: "Built the digital tax platform for Red & Black Finance UK, redblackfinance.com", project: "redblackfinance" },
