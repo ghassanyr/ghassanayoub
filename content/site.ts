@@ -66,5 +66,9 @@ export const site = {
   ] as TimelineEntry[],
 
   /** Newest first. The About page leaves the section out while this is empty. */
-  certificates: [] as Certificate[],
+  certificates: [
+    { title: "ÜNIDES'ten destek almaya hak kazanma", issuer: "ÜNIDES", year: "2026", href: "/certificates/unides.pdf" },
+    { title: "IEEE FBU Başkanlar Çalıştayı Teşekkür Sertifikası", issuer: "IEEE FBU", year: "2025", href: "/certificates/calistay.pdf" },
+    { title: "IEEE FBU Deneyim Zirvesi Teşekkür Belgesi", issuer: "IEEE FBU", year: "2026", href: "/certificates/zirve.pdf" },
+  ] as Certificate[],
 };

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Glide } from "@/components/glide";
 import { LinkedText } from "@/components/linked-text";
@@ -96,24 +97,46 @@ export default function About() {
             <ul>
               {site.certificates.map(({ title, issuer, year, href }) => {
                 // The left padding lines the titles up with the timeline's.
-                const row = "grid grid-cols-[3.5rem_1fr_auto] items-baseline sm:grid-cols-[6rem_1fr_auto]";
+                const row = "grid grid-cols-[3.5rem_1fr_auto] items-center sm:grid-cols-[6rem_1fr_auto]";
+                const preview = href && /^\/.+\.pdf$/i.test(href) ? href.replace(/\.pdf$/i, ".jpg") : null;
                 const content = (
                   <>
-                    <span className="label pl-3 tabular-nums">{year}</span>
+                    <span className="label self-start pt-4 pl-3 tabular-nums">{year}</span>
                     <div className="py-4 pr-3 pl-7 sm:pl-10">
                       <h3 className="font-medium">{title}</h3>
                       <p className="mt-1 text-sm leading-relaxed text-muted">{issuer}</p>
+                      {href && !preview && (
+                        <p className="label mt-2 transition-colors group-hover:text-accent">
+                          {opens(href)} <span aria-hidden="true">↗</span>
+                        </p>
+                      )}
                     </div>
+                    {preview ? (
+                      <Image
+                        src={preview}
+                        alt=""
+                        width={480}
+                        height={339}
+                        sizes="(min-width: 640px) 128px, 96px"
+                        className="my-3 mr-3 w-24 rounded-sm border border-line bg-white transition-[border-color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:border-accent sm:w-32"
+                      />
+                    ) : (
+                      <span />
+                    )}
                   </>
                 );
                 return (
                   <li key={year + title}>
                     {href ? (
-                      <a href={href} target="_blank" rel="noopener noreferrer" data-glide className={`group ${row}`}>
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${title}, ${issuer}, ${year} (${opens(href)})`}
+                        data-glide
+                        className={`group ${row}`}
+                      >
                         {content}
-                        <span className="label col-start-2 -mt-2 pb-4 pl-7 transition-colors group-hover:text-accent sm:col-start-3 sm:mt-0 sm:pr-3 sm:pb-0 sm:pl-0">
-                          {opens(href)} <span aria-hidden="true">↗</span>
-                        </span>
                       </a>
                     ) : (
                       <div className={row}>{content}</div>
