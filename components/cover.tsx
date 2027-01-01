@@ -415,9 +415,60 @@ function podium() {
   );
 }
 
+/** A transit diagram of a city split by water: two land lines, a tunnel, a ferry and one planned route. */
+function transit() {
+  const step = 30;
+  const stations: [number, number][] = [[90, 90], [110, 240], [190, 60], [190, 210], [330, 130], [360, 220], [420, 110], [430, 250]];
+  return (
+    <g>
+      {Array.from({ length: 11 * 17 }, (_, i) => (
+        <circle key={i} cx={(i % 17) * step} cy={Math.floor(i / 17) * step} r="1.2" className="fill-current" stroke="none" opacity="0.2" />
+      ))}
+      {/* The water: a band with two banks. */}
+      <path
+        d="M248 20 C262 80 228 120 244 160 C260 200 262 230 250 290 L300 290 C312 230 310 200 294 160 C278 120 312 80 298 20 Z"
+        className="fill-current"
+        stroke="none"
+        opacity="0.07"
+      />
+      <g className="stroke-current" opacity="0.35" strokeWidth="1.25">
+        <path d="M248 20 C262 80 228 120 244 160 S262 230 250 290" />
+        <path d="M298 20 C312 80 278 120 294 160 S312 230 300 290" />
+      </g>
+      {/* Two land lines, and a third on the far shore. The first one goes under the water. */}
+      <g className="stroke-current" opacity="0.55" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M40 90 H110 L150 130 H230" />
+        <path d="M292 130 H360 H400 L440 90" />
+        <path d="M230 130 H292" strokeDasharray="4 5" />
+        <path d="M70 240 H120 L150 210 H190 V40" />
+        <path d="M360 40 V220 L390 250 H440" />
+      </g>
+      {stations.map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="3.5" className="fill-surface stroke-current" strokeWidth="1.25" opacity="0.7" />
+      ))}
+      {/* The ferry, with a boat halfway. */}
+      <path d="M205 228 Q262 252 330 216" className="stroke-current" strokeWidth="1.25" strokeDasharray="2 5" strokeLinecap="round" opacity="0.6" />
+      <g className="stroke-current" strokeWidth="1.25" strokeLinejoin="round" opacity="0.75">
+        <path d="M257 231 h16 l-3 7 h-10 z" className="fill-surface" />
+        <path d="M265 231 v-8 l7 6 h-7" />
+      </g>
+      {/* One planned route, from the start on the west shore to the far shore. */}
+      <g className="stroke-accent" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M70 240 H120 L150 210 H190 V130 H230 M292 130 H360 V64" strokeWidth="2.25" />
+        <path d="M230 130 H292" strokeWidth="2.25" strokeDasharray="4 5" />
+        <circle cx="70" cy="240" r="5" className="fill-surface" strokeWidth="2" />
+        <circle cx="190" cy="130" r="6" className="fill-surface" strokeWidth="1.75" />
+        <circle cx="360" cy="130" r="6" className="fill-surface" strokeWidth="1.75" />
+        <circle cx="360" cy="64" r="11" strokeWidth="1.25" opacity="0.4" />
+        <circle cx="360" cy="64" r="5.5" className="fill-accent" stroke="none" />
+      </g>
+    </g>
+  );
+}
+
 const motifs = [ridges, orbits, traces, blocks];
 /** Drawings made for one project each. */
-const named = { trade: tradePlan, carry: carriedForward, certificate, podium };
+const named = { trade: tradePlan, carry: carriedForward, certificate, podium, transit };
 
 export function Cover({
   slug,

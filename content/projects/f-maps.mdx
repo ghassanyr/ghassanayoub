@@ -1,0 +1,100 @@
+import { Phones } from "@/components/screenshots";
+import home from "./f-maps/home.webp";
+import routes from "./f-maps/routes.webp";
+import trip from "./f-maps/trip.webp";
+import timetable from "./f-maps/timetable.webp";
+import dark from "./f-maps/dark.webp";
+
+export const meta = {
+  title: "f-maps",
+  searchTitle: "f-maps: public transport in Istanbul (Android)",
+  summary: "A maps app for getting around Istanbul by bus, metro, marmaray and ferry: live buses, routes with changes, and all the work done locally on the phone.\nThis project exists because public transport is horrible in existing maps apps, hence f-maps.",
+  status: "live",
+  date: "2026-12-19",
+  role: "Design and development",
+  stack: ["Kotlin", "Android", "Python", "OpenStreetMap"],
+  links: [],
+  featured: true,
+  order: 6,
+  motif: "transit",
+  shots: [
+    {
+      image: home,
+      alt: "The first screen of f-maps: a map of Kadıköy with bus, ferry and metro stops, and a panel listing the next departures from the stops nearby",
+      caption: "Near you",
+    },
+    {
+      image: routes,
+      alt: "Routes from Kadıköy to Taksim drawn on the map, with a list of options such as M4, Marmaray and M2, each with its changes and walking time",
+      caption: "Routes",
+    },
+    {
+      image: trip,
+      alt: "One route from Kadıköy to Levent by ferry and bus, drawn on the map, with the steps below: where to get on, which vehicle, where to get off",
+      caption: "One route, step by step",
+    },
+  ],
+};
+
+f-maps is public transport made for Istanbul. It
+finds a bus and shows where it is, and plans a route between two points with the
+right vehicles, where to get on and off, and where to change.
+
+## What it does
+
+- **Follows buses:** search a line, see its stops, and see its buses on the map
+  with the age of each position.
+- **Plans routes:** by bus, metro, Marmaray and ferry, with changes. Each step
+  says what to take, where to get on and where to get off.
+- **Plans by the clock:** leave now, leave at a time, or say when to be there and
+  the app says when to leave.
+- **Follows a trip:** after one tap, it says when to leave, when to change and when
+  to get off, by GPS, and only until arrival.
+- **Shows every line's week:** the timetable of a line, from the stop where you
+  get on, for the day you travel.
+- **Works offline:** an optional map of central Istanbul is downloaded once. Light
+  or dark, like the phone.
+
+## How it works
+
+- **The phone does everything.** A Python script builds one timetable file from the
+  public sources, and it ships inside the app. The phone calculates routes itself
+  and asks IBB directly only for live buses.
+- **Light on purpose.** Native Kotlin with Android's own views, no UI framework,
+  and one library, for the offline map. The app file is under 6 MB, and a search
+  takes a few dozen milliseconds on a computer.
+- **Private.** No account. Saved trips stay on the phone, and text leaves it only
+  when the search online button is tapped.
+
+<Phones
+  shots={[
+    {
+      image: timetable,
+      alt: "The weekday timetable of the M4 line from Kadıköy, with hours on the left and minutes on the right",
+      caption: "A line's timetable",
+    },
+    {
+      image: dark,
+      alt: "The routes from Kadıköy to Taksim in the dark theme, on a dark map",
+      caption: "Dark theme",
+    },
+  ]}
+/>
+
+## The hard part
+
+**The data** took longer than the app. Nothing in it was ready to use:
+
+- **Broken feeds.** Bus stop coordinates arrive damaged, bus line names lose their
+  Turkish letters, and the bus timetable file is cut off at 1,048,575 rows,
+  which covers 18,934 of 135,625 trips. Only the complete ZIP could be used.
+- **Uneven sources.** Metro and ferries come from their operators' own services or
+  pages, Marmaray has stations and travel times but no usable timetable, and
+  tracks and streets come from OpenStreetMap.
+- **Water.** The first walks were straight lines. 3,097 pairs of stops up to 1.5 km
+  apart had over 300 m of water between them, so walking now follows real streets
+  and no street means no walk.
+
+## Where it stands
+
+Live, for myself.

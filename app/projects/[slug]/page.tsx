@@ -61,7 +61,13 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             {project.title}
           </h1>
         </ViewTransition>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-pretty text-muted">{project.summary}</p>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-pretty text-muted">
+          {project.summaryLines.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
+        </p>
 
         <ViewTransition name={`cover-${slug}`} share="morph" default="none">
           <Cover
