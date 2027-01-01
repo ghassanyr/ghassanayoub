@@ -51,7 +51,7 @@ export const site = {
   ],
 
   links: [
-    { label: "Email", href: "mailto:ghassan.ayoub@yandex.com" },
+    { label: "Email", href: "mailto:ghassann.ayoub@gmail.com" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/ghassan-ayoub-77474831a" },
     { label: "GitHub", href: "https://github.com/ghassanyr" },
   ] as Link[],
